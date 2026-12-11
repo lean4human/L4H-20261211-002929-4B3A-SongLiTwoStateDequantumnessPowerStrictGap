@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-002929-4B3A-SongLiTwoStateDequantumnessPowerStrictGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let a two-state ensemble on a single qubit be\n\n$$\n\\mathcal E=\\bigl((p,\\rho_1),(1-p,\\rho_2)\\bigr),\\qquad 0<p<1\n$$\n\nwhere each $M_2(\\mathbb C)$ density matrix $\\rho_i$ is positive semidefinite with trace one. Use the ensemble quantumness from Song and Li’s Equation (1).\n\n$$\nQ(\\mathcal E)=-\\sum_{i,j=1}^2 p_i p_j\\,\\operatorname{tr}\\!\\left([\\rho_i,\\rho_j]^2\\right),\\qquad [A,B]=AB-BA,\\qquad (p_1,p_2)=(p,1-p).\n$$\n\nLet $\\Lambda$ be a complex-linear, completely positive, trace-preserving map from $M_2(\\mathbb C)$ to itself. The output ensemble $\\Lambda(\\mathcal E)=\\bigl((p,\\Lambda(\\rho_1)),(1-p,\\Lambda(\\rho_2))\\bigr)$ retains both weights. Write $\\Delta_\\Lambda(\\mathcal E)=Q(\\mathcal E)-Q(\\Lambda(\\mathcal E))$ for the loss of quantumness. The maxima range over all two-state qubit ensembles, with the additional maximal-input condition in the last maximum.\n\n$$\nQ_{\\max,2}=\\max_{\\mathcal E}Q(\\mathcal E),\\qquad D_2(\\Lambda)=\\max_{\\mathcal E}\\Delta_\\Lambda(\\mathcal E),\n$$\n\n$$\nD_2'(\\Lambda)=\\max_{\\mathcal E:\\,Q(\\mathcal E)=Q_{\\max,2}}\\Delta_\\Lambda(\\mathcal E).\n$$\n\nDoes there exist such a channel $\\Lambda$ for which\n\n$$\nD_2(\\Lambda)>D_2'(\\Lambda)\n$$\n\nholds?",
+          "title": "Song–Li’s conjecture on a strict gap between two dequantumness powers",
+          "value": "The question asks whether maximizing input quantumness can reduce the greatest quantumness loss achievable under a fixed qubit channel."
+        },
+        "zh": {
+          "statement": "考虑单量子比特的两态系综\n\n$$\n\\mathcal E=\\bigl((p,\\rho_1),(1-p,\\rho_2)\\bigr),\\qquad 0<p<1\n$$\n\n其中每个密度矩阵 $\\rho_i$ 均属于 $M_2(\\mathbb C)$，为半正定且迹为一。采用 Song 与 Li 式（1）中的系综量子性。\n\n$$\nQ(\\mathcal E)=-\\sum_{i,j=1}^2 p_i p_j\\,\\operatorname{tr}\\!\\left([\\rho_i,\\rho_j]^2\\right),\\qquad [A,B]=AB-BA,\\qquad (p_1,p_2)=(p,1-p).\n$$\n\n设 $\\Lambda$ 是从 $M_2(\\mathbb C)$ 到自身的复线性、完全正、保迹映射。输出系综 $\\Lambda(\\mathcal E)=\\bigl((p,\\Lambda(\\rho_1)),(1-p,\\Lambda(\\rho_2))\\bigr)$ 保留两个权重。记量子性损失为 $\\Delta_\\Lambda(\\mathcal E)=Q(\\mathcal E)-Q(\\Lambda(\\mathcal E))$。下列最大值均在两态量子比特系综上取，最后一个最大值还要求输入量子性达到全局最大值。\n\n$$\nQ_{\\max,2}=\\max_{\\mathcal E}Q(\\mathcal E),\\qquad D_2(\\Lambda)=\\max_{\\mathcal E}\\Delta_\\Lambda(\\mathcal E),\n$$\n\n$$\nD_2'(\\Lambda)=\\max_{\\mathcal E:\\,Q(\\mathcal E)=Q_{\\max,2}}\\Delta_\\Lambda(\\mathcal E).\n$$\n\n是否存在这样的信道 $\\Lambda$，使得\n\n$$\nD_2(\\Lambda)>D_2'(\\Lambda)\n$$\n\n成立？",
+          "title": "Song 与 Li 关于两种去量子性功率存在严格差距的猜想",
+          "value": "该问题考察对固定的量子比特信道，要求输入达到最大量子性是否会使可达到的最大量子性损失严格减小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hongting Song",
+          "Nan Li"
+        ],
+        "locator": "Section 3, page 5, the paragraph after the amplitude-damping comparison in Figure 2. Section 2, page 2, Equations (1) and (2) give the quantumness measure and its two-state form. 第 5 页第 3 节，图 2 的振幅阻尼比较之后一段。第 2 页第 2 节式（1）和式（2）给出量子性度量及其两态形式。",
+        "path": "README.md",
+        "prior_credit": "Song and Li posed the strict separation after their amplitude-damping example and used the ensemble quantumness credited to Luo, Li and Fu in reference 24. TrureTuring at The Omega Institute subsequently gave an explicit channel witnessing the separation.",
+        "revision": "a7f70c2cf505db198388a61cd12fc3a7162374ab",
+        "sha256": "7aed52ba14d6d36c392c99831982b2b1793be089346db57c5dbcf4022a82e457"
+      },
+      "state": "preparing",
+      "target_digest": "519412f6eb9d516a0bdd4378a97b12dfb091c0965fcdf66a8262c9269a5ca02a"
+    }
+  }
 }
