@@ -24,6 +24,30 @@
           "value": "该问题考察对固定的量子比特信道，要求输入达到最大量子性是否会使可达到的最大量子性损失严格减小。"
         }
       },
+      "review": {
+        "boundary_cases": "The source uses interior weights. Adjoining the endpoints adds only zero initial quantumness and zero loss. A repeated-state interior ensemble has zero loss, and the positive maximal input already occurs at an interior weight.",
+        "correspondence": {
+          "conclusion": "The restricted domain is a subset of the unrestricted domain, so the frozen negation of universal equality expresses the existence of the strict gap in the original direction.",
+          "correspondence": "The frozen matrix-unit expansion is the channel tensored with the identity. The quantumness trace is real on density matrices. Compactness and the interior values justify replacing maxima by real suprema.",
+          "definitions": "The source uses the weighted trace of squared commutators, the channel acting separately on states, and the loss equal to initial quantumness less final quantumness.",
+          "hypotheses": "The channel is a completely positive trace-preserving complex-linear endomorphism of the complex two-by-two matrices. Both ensemble states are density matrices.",
+          "reviewer": "site-review-cctAdKQIFGgP8PAESshLuW8NnssVwRgyxVTdQBztA9s",
+          "scope": "The conjecture concerns the two-ingredient single-qubit specialization. The later TrureTuring result covers this full existence question. The two further questions in Section 5 concern separate properties.",
+          "source_statement": "Section 3 after Figure 2 asks for a qubit channel with unrestricted two-state dequantumness power strictly greater than its maximal-input restriction."
+        },
+        "dependencies": "The comparison uses Section 2, Equations (1) and (2), and Section 3’s channel and loss definitions, two-ingredient calculation, and strict-gap paragraph. The source attribution distinguishes the prior measure, the original conjecture and the later resolution.",
+        "domains": "Every pair of qubit density matrices is admissible with complementary nonnegative weights. The power comparison ranges over all completely positive trace-preserving qubit channels.",
+        "evidence": {
+          "audit_sha256": "db3b42a91df928fe33c64db2f7c6cfe08581f2e76c7bc58c14ee88d7f456ad00",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8266f2a42858c9b041ef738d92d833841532c1fad4ef89ab1f71da2fbfad9fb6"
+        },
+        "nonvacuity": "The identity is an eligible channel. Repeated states populate the unrestricted loss set, and orthogonal unit Bloch vectors with equal weights populate the restricted set at one quarter of initial quantumness.",
+        "preparer": "site-publication-a7f70c2cf505db198388a61cd12fc3a7162374ab",
+        "reviewer": "site-review-cctAdKQIFGgP8PAESshLuW8NnssVwRgyxVTdQBztA9s",
+        "source_sha256": "7aed52ba14d6d36c392c99831982b2b1793be089346db57c5dbcf4022a82e457",
+        "target_digest": "519412f6eb9d516a0bdd4378a97b12dfb091c0965fcdf66a8262c9269a5ca02a"
+      },
       "source": {
         "authors": [
           "Hongting Song",
@@ -35,7 +59,7 @@
         "revision": "a7f70c2cf505db198388a61cd12fc3a7162374ab",
         "sha256": "7aed52ba14d6d36c392c99831982b2b1793be089346db57c5dbcf4022a82e457"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "519412f6eb9d516a0bdd4378a97b12dfb091c0965fcdf66a8262c9269a5ca02a"
     }
   }
