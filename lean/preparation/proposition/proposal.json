@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let a two-state ensemble on a single qubit be\n\n$$\n\\mathcal E=\\bigl((p,\\rho_1),(1-p,\\rho_2)\\bigr),\\qquad 0<p<1\n$$\n\nwhere each $M_2(\\mathbb C)$ density matrix $\\rho_i$ is positive semidefinite with trace one. Use the ensemble quantumness from Song and Li’s Equation (1).",
+      "id": "two-state-ensemble",
+      "lean_fragment": "  let QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\n  let ensemble := fun (p : ℝ) (ρ σ : QubitMatrix) =>\n    let weights := ![p, 1 - p]\n    let states := ![ρ, σ]\n    (∀ i, 0 ≤ weights i) ∧ (∑ i, weights i) = 1 ∧\n      ∀ i, Matrix.PosSemidef (states i) ∧ Matrix.trace (states i) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where each $M_2(\\mathbb C)$ density matrix $\\rho_i$ is positive semidefinite with trace one. Use the ensemble quantumness from Song and Li’s Equation (1).\n\n$$\nQ(\\mathcal E)=-\\sum_{i,j=1}^2 p_i p_j\\,\\operatorname{tr}\\!\\left([\\rho_i,\\rho_j]^2\\right),\\qquad [A,B]=AB-BA,\\qquad (p_1,p_2)=(p,1-p).\n$$",
+      "id": "ensemble-quantumness",
+      "lean_fragment": "  let quantumness := fun (p : ℝ) (ρ σ : QubitMatrix) =>\n    let weights := ![p, 1 - p]\n    let states := ![ρ, σ]\n    -(∑ i : Fin 2, ∑ j : Fin 2,\n      (weights i * weights j) *\n        (Matrix.trace ((states i * states j - states j * states i) ^ 2)).re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Complete positivity means that $\\Lambda\\otimes\\mathrm{id}_{M_n(\\mathbb C)}$ sends every positive semidefinite matrix to a positive semidefinite matrix for each positive integer $n$. Trace preservation holds on every matrix. The commutator of Hermitian matrices is anti-Hermitian, so the trace of its square is real.",
+      "id": "completely-positive-trace-preserving-channel",
+      "lean_fragment": "      x = quantumness p ρ σ - quantumness p (channel ρ) (channel σ)}\n  let completelyPositive := fun (channel : QubitMatrix →ₗ[ℂ] QubitMatrix) =>\n    ∀ (n : ℕ) (X : Matrix (Fin 2 × Fin n) (Fin 2 × Fin n) ℂ), X.PosSemidef →\n      Matrix.PosSemidef (fun i j : Fin 2 × Fin n =>\n        ∑ a : Fin 2, ∑ b : Fin 2, ∑ c : Fin n, ∑ d : Fin n,\n          channel (Matrix.single a b 1) i.1 j.1 *\n            Matrix.single c d (1 : ℂ) i.2 j.2 * X (a, c) (b, d))\n  ¬ (∀ channel : QubitMatrix →ₗ[ℂ] QubitMatrix,\n    (completelyPositive channel ∧ (∀ X, Matrix.trace (channel X) = Matrix.trace X)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Lambda$ be a complex-linear, completely positive, trace-preserving map from $M_2(\\mathbb C)$ to itself. The output ensemble $\\Lambda(\\mathcal E)=\\bigl((p,\\Lambda(\\rho_1)),(1-p,\\Lambda(\\rho_2))\\bigr)$ retains both weights. Write $\\Delta_\\Lambda(\\mathcal E)=Q(\\mathcal E)-Q(\\Lambda(\\mathcal E))$ for the loss of quantumness. The maxima range over all two-state qubit ensembles, with the additional maximal-input condition in the last maximum.\n\n$$\nQ_{\\max,2}=\\max_{\\mathcal E}Q(\\mathcal E),\\qquad D_2(\\Lambda)=\\max_{\\mathcal E}\\Delta_\\Lambda(\\mathcal E),\n$$",
+      "id": "all-input-loss",
+      "lean_fragment": "  let dequantumnessPower := fun (channel : QubitMatrix →ₗ[ℂ] QubitMatrix) =>\n    sSup {x | ∃ p ρ σ, ensemble p ρ σ ∧\n      x = quantumness p ρ σ - quantumness p (channel ρ) (channel σ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nQ_{\\max,2}=\\max_{\\mathcal E}Q(\\mathcal E),\\qquad D_2(\\Lambda)=\\max_{\\mathcal E}\\Delta_\\Lambda(\\mathcal E),\n$$\n\n$$\nD_2'(\\Lambda)=\\max_{\\mathcal E:\\,Q(\\mathcal E)=Q_{\\max,2}}\\Delta_\\Lambda(\\mathcal E).\n$$",
+      "id": "maximal-input-loss",
+      "lean_fragment": "  let maxQuantumness : ℝ :=\n    sSup {x | ∃ p ρ σ, ensemble p ρ σ ∧ x = quantumness p ρ σ}\n  let dequantumnessPower := fun (channel : QubitMatrix →ₗ[ℂ] QubitMatrix) =>\n    sSup {x | ∃ p ρ σ, ensemble p ρ σ ∧\n      x = quantumness p ρ σ - quantumness p (channel ρ) (channel σ)}\n  let restrictedPower := fun (channel : QubitMatrix →ₗ[ℂ] QubitMatrix) =>\n    sSup {x | ∃ p ρ σ, ensemble p ρ σ ∧ quantumness p ρ σ = maxQuantumness ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist such a channel $\\Lambda$ for which\n\n$$\nD_2(\\Lambda)>D_2'(\\Lambda)\n$$\n\nholds?",
+      "id": "strict-gap",
+      "lean_fragment": "            Matrix.single c d (1 : ℂ) i.2 j.2 * X (a, c) (b, d))\n  ¬ (∀ channel : QubitMatrix →ₗ[ℂ] QubitMatrix,\n    (completelyPositive channel ∧ (∀ X, Matrix.trace (channel X) = Matrix.trace X)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The restricted domain is contained in the unrestricted domain, giving $D_2'(\\Lambda)\\le D_2(\\Lambda)$. Thus the existence question is equivalent to negating $D_2(\\Lambda)=D_2'(\\Lambda)$ for all such channels. For the real suprema in Lean, the weight interval is $p\\in[0,1]$. The two endpoints have zero input and output quantumness, a loss of zero is already attained at any interior weight by taking identical states, and $Q_{\\max,2}=1/4$ is attained at equal weights. Continuity and compactness on the closed domain give attainment, and these observations give the same maxima on the open weight interval.",
+      "id": "endpoints-and-attainment",
+      "lean_fragment": "  let QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\n  let ensemble := fun (p : ℝ) (ρ σ : QubitMatrix) =>\n    let weights := ![p, 1 - p]\n    let states := ![ρ, σ]\n    (∀ i, 0 ≤ weights i) ∧ (∑ i, weights i) = 1 ∧\n      ∀ i, Matrix.PosSemidef (states i) ∧ Matrix.trace (states i) = 1\n  let quantumness := fun (p : ℝ) (ρ σ : QubitMatrix) =>\n    let weights := ![p, 1 - p]\n    let states := ![ρ, σ]\n    -(∑ i : Fin 2, ∑ j : Fin 2,\n      (weights i * weights j) *\n        (Matrix.trace ((states i * states j - states j * states i) ^ 2)).re)\n  let maxQuantumness : ℝ :=\n    sSup {x | ∃ p ρ σ, ensemble p ρ σ ∧ x = quantumness p ρ σ}\n  let dequantumnessPower := fun (channel : QubitMatrix →ₗ[ℂ] QubitMatrix) =>\n    sSup {x | ∃ p ρ σ, ensemble p ρ σ ∧\n      x = quantumness p ρ σ - quantumness p (channel ρ) (channel σ)}\n  let restrictedPower := fun (channel : QubitMatrix →ₗ[ℂ] QubitMatrix) =>\n    sSup {x | ∃ p ρ σ, ensemble p ρ σ ∧ quantumness p ρ σ = maxQuantumness ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a7f70c2cf505db198388a61cd12fc3a7162374ab",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement compares the largest loss over all two-state qubit ensembles with the largest loss among those attaining the global maximum of initial quantumness. Since the second set is contained in the first, the conjectured gap is expressed as failure of universal equality for completely positive trace-preserving qubit channels.",
+      "credit": "Hongting Song and Nan Li posed the strict-gap conjecture after their amplitude-damping comparison. They used the ensemble quantumness measure credited to Luo, Li and Fu. TrureTuring at The Omega Institute later gave an explicit channel establishing the gap.",
+      "motivation": "A qubit channel can be studied by the greatest amount of ensemble quantumness that it removes. The question asks whether requiring the inputs to start with the highest possible quantumness can strictly reduce that greatest loss.",
+      "statement": "Let a two-state ensemble on a single qubit be\n\n$$\n\\mathcal E=\\bigl((p,\\rho_1),(1-p,\\rho_2)\\bigr),\\qquad 0<p<1\n$$\n\nwhere each $M_2(\\mathbb C)$ density matrix $\\rho_i$ is positive semidefinite with trace one. Use the ensemble quantumness from Song and Li’s Equation (1).\n\n$$\nQ(\\mathcal E)=-\\sum_{i,j=1}^2 p_i p_j\\,\\operatorname{tr}\\!\\left([\\rho_i,\\rho_j]^2\\right),\\qquad [A,B]=AB-BA,\\qquad (p_1,p_2)=(p,1-p).\n$$\n\nLet $\\Lambda$ be a complex-linear, completely positive, trace-preserving map from $M_2(\\mathbb C)$ to itself. The output ensemble $\\Lambda(\\mathcal E)=\\bigl((p,\\Lambda(\\rho_1)),(1-p,\\Lambda(\\rho_2))\\bigr)$ retains both weights. Write $\\Delta_\\Lambda(\\mathcal E)=Q(\\mathcal E)-Q(\\Lambda(\\mathcal E))$ for the loss of quantumness. The maxima range over all two-state qubit ensembles, with the additional maximal-input condition in the last maximum.\n\n$$\nQ_{\\max,2}=\\max_{\\mathcal E}Q(\\mathcal E),\\qquad D_2(\\Lambda)=\\max_{\\mathcal E}\\Delta_\\Lambda(\\mathcal E),\n$$\n\n$$\nD_2'(\\Lambda)=\\max_{\\mathcal E:\\,Q(\\mathcal E)=Q_{\\max,2}}\\Delta_\\Lambda(\\mathcal E).\n$$\n\nDoes there exist such a channel $\\Lambda$ for which\n\n$$\nD_2(\\Lambda)>D_2'(\\Lambda)\n$$\n\nholds?",
+      "title": "Song–Li’s conjecture on a strict gap between two dequantumness powers"
+    },
+    "zh": {
+      "contribution": "形式化陈述比较同一信道在所有两态量子比特系综上的最大量子性损失，以及只取初始量子性达到全局最大值时的最大损失。限制域包含于全域，所以严格差距的存在性以完全正保迹量子比特信道上的普遍相等式失效来表达。",
+      "credit": "Hongting Song 与 Nan Li 在比较振幅阻尼信道的两种功率后提出严格差距猜想。他们采用归于 Luo、Li 与 Fu 的系综量子性度量。The Omega Institute 的 TrureTuring 随后给出显式信道，证实了严格差距。",
+      "motivation": "量子比特信道去除系综量子性的能力，可由最大的量子性损失来衡量。原题询问将输入限制在初始量子性最大的系综时，能否严格降低可达的最大损失。",
+      "statement": "考虑单量子比特的两态系综\n\n$$\n\\mathcal E=\\bigl((p,\\rho_1),(1-p,\\rho_2)\\bigr),\\qquad 0<p<1\n$$\n\n其中每个密度矩阵 $\\rho_i$ 均属于 $M_2(\\mathbb C)$，为半正定且迹为一。采用 Song 与 Li 式（1）中的系综量子性。\n\n$$\nQ(\\mathcal E)=-\\sum_{i,j=1}^2 p_i p_j\\,\\operatorname{tr}\\!\\left([\\rho_i,\\rho_j]^2\\right),\\qquad [A,B]=AB-BA,\\qquad (p_1,p_2)=(p,1-p).\n$$\n\n设 $\\Lambda$ 是从 $M_2(\\mathbb C)$ 到自身的复线性、完全正、保迹映射。输出系综 $\\Lambda(\\mathcal E)=\\bigl((p,\\Lambda(\\rho_1)),(1-p,\\Lambda(\\rho_2))\\bigr)$ 保留两个权重。记量子性损失为 $\\Delta_\\Lambda(\\mathcal E)=Q(\\mathcal E)-Q(\\Lambda(\\mathcal E))$。下列最大值均在两态量子比特系综上取，最后一个最大值还要求输入量子性达到全局最大值。\n\n$$\nQ_{\\max,2}=\\max_{\\mathcal E}Q(\\mathcal E),\\qquad D_2(\\Lambda)=\\max_{\\mathcal E}\\Delta_\\Lambda(\\mathcal E),\n$$\n\n$$\nD_2'(\\Lambda)=\\max_{\\mathcal E:\\,Q(\\mathcal E)=Q_{\\max,2}}\\Delta_\\Lambda(\\mathcal E).\n$$\n\n是否存在这样的信道 $\\Lambda$，使得\n\n$$\nD_2(\\Lambda)>D_2'(\\Lambda)\n$$\n\n成立？",
+      "title": "Song 与 Li 关于两种去量子性功率存在严格差距的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-002929-4B3A-SongLiTwoStateDequantumnessPowerStrictGap",
+  "review_scope": {
+    "boundary_cases": "The source uses interior weights. Adjoining the endpoints adds only zero initial quantumness and zero loss. A repeated-state interior ensemble has zero loss, and the positive maximal input already occurs at an interior weight.",
+    "correspondence": {
+      "conclusion": "The restricted domain is a subset of the unrestricted domain, so the frozen negation of universal equality expresses the existence of the strict gap in the original direction.",
+      "correspondence": "The frozen matrix-unit expansion is the channel tensored with the identity. The quantumness trace is real on density matrices. Compactness and the interior values justify replacing maxima by real suprema.",
+      "definitions": "The source uses the weighted trace of squared commutators, the channel acting separately on states, and the loss equal to initial quantumness less final quantumness.",
+      "hypotheses": "The channel is a completely positive trace-preserving complex-linear endomorphism of the complex two-by-two matrices. Both ensemble states are density matrices.",
+      "reviewer": "site-review-cctAdKQIFGgP8PAESshLuW8NnssVwRgyxVTdQBztA9s",
+      "scope": "The conjecture concerns the two-ingredient single-qubit specialization. The later TrureTuring result covers this full existence question. The two further questions in Section 5 concern separate properties.",
+      "source_statement": "Section 3 after Figure 2 asks for a qubit channel with unrestricted two-state dequantumness power strictly greater than its maximal-input restriction."
+    },
+    "dependencies": "The comparison uses Section 2, Equations (1) and (2), and Section 3’s channel and loss definitions, two-ingredient calculation, and strict-gap paragraph. The source attribution distinguishes the prior measure, the original conjecture and the later resolution.",
+    "domains": "Every pair of qubit density matrices is admissible with complementary nonnegative weights. The power comparison ranges over all completely positive trace-preserving qubit channels.",
+    "nonvacuity": "The identity is an eligible channel. Repeated states populate the unrestricted loss set, and orthogonal unit Bloch vectors with equal weights populate the restricted set at one quarter of initial quantumness.",
+    "preparer": "site-publication-a7f70c2cf505db198388a61cd12fc3a7162374ab",
+    "reviewer": "site-review-cctAdKQIFGgP8PAESshLuW8NnssVwRgyxVTdQBztA9s",
+    "source_sha256": "7aed52ba14d6d36c392c99831982b2b1793be089346db57c5dbcf4022a82e457",
+    "target_digest": "519412f6eb9d516a0bdd4378a97b12dfb091c0965fcdf66a8262c9269a5ca02a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hongting Song",
+      "Nan Li"
+    ],
+    "locator": "Section 3, page 5, the paragraph after the amplitude-damping comparison in Figure 2. Section 2, page 2, Equations (1) and (2) give the quantumness measure and its two-state form. 第 5 页第 3 节，图 2 的振幅阻尼比较之后一段。第 2 页第 2 节式（1）和式（2）给出量子性度量及其两态形式。",
+    "path": "README.md",
+    "prior_credit": "Song and Li posed the strict separation after their amplitude-damping example and used the ensemble quantumness credited to Luo, Li and Fu in reference 24. TrureTuring at The Omega Institute subsequently gave an explicit channel witnessing the separation.",
+    "revision": "a7f70c2cf505db198388a61cd12fc3a7162374ab",
+    "sha256": "7aed52ba14d6d36c392c99831982b2b1793be089346db57c5dbcf4022a82e457"
+  },
+  "source_digest": "7aed52ba14d6d36c392c99831982b2b1793be089346db57c5dbcf4022a82e457",
+  "sources": {
+    "README.md": {
+      "sha256": "7aed52ba14d6d36c392c99831982b2b1793be089346db57c5dbcf4022a82e457"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder in\ndef wishpool_target_prop : Prop :=\n  let QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\n  let ensemble := fun (p : ℝ) (ρ σ : QubitMatrix) =>\n    let weights := ![p, 1 - p]\n    let states := ![ρ, σ]\n    (∀ i, 0 ≤ weights i) ∧ (∑ i, weights i) = 1 ∧\n      ∀ i, Matrix.PosSemidef (states i) ∧ Matrix.trace (states i) = 1\n  let quantumness := fun (p : ℝ) (ρ σ : QubitMatrix) =>\n    let weights := ![p, 1 - p]\n    let states := ![ρ, σ]\n    -(∑ i : Fin 2, ∑ j : Fin 2,\n      (weights i * weights j) *\n        (Matrix.trace ((states i * states j - states j * states i) ^ 2)).re)\n  let maxQuantumness : ℝ :=\n    sSup {x | ∃ p ρ σ, ensemble p ρ σ ∧ x = quantumness p ρ σ}\n  let dequantumnessPower := fun (channel : QubitMatrix →ₗ[ℂ] QubitMatrix) =>\n    sSup {x | ∃ p ρ σ, ensemble p ρ σ ∧\n      x = quantumness p ρ σ - quantumness p (channel ρ) (channel σ)}\n  let restrictedPower := fun (channel : QubitMatrix →ₗ[ℂ] QubitMatrix) =>\n    sSup {x | ∃ p ρ σ, ensemble p ρ σ ∧ quantumness p ρ σ = maxQuantumness ∧\n      x = quantumness p ρ σ - quantumness p (channel ρ) (channel σ)}\n  let completelyPositive := fun (channel : QubitMatrix →ₗ[ℂ] QubitMatrix) =>\n    ∀ (n : ℕ) (X : Matrix (Fin 2 × Fin n) (Fin 2 × Fin n) ℂ), X.PosSemidef →\n      Matrix.PosSemidef (fun i j : Fin 2 × Fin n =>\n        ∑ a : Fin 2, ∑ b : Fin 2, ∑ c : Fin n, ∑ d : Fin n,\n          channel (Matrix.single a b 1) i.1 j.1 *\n            Matrix.single c d (1 : ℂ) i.2 j.2 * X (a, c) (b, d))\n  ¬ (∀ channel : QubitMatrix →ₗ[ℂ] QubitMatrix,\n    (completelyPositive channel ∧ (∀ X, Matrix.trace (channel X) = Matrix.trace X)) →\n      dequantumnessPower channel = restrictedPower channel)\n",
+    "state": "preparing",
+    "target_digest": "519412f6eb9d516a0bdd4378a97b12dfb091c0965fcdf66a8262c9269a5ca02a"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At either endpoint a weighted commutator sum is zero because its surviving diagonal commutator vanishes.",
+      "clause": "two-state-ensemble",
+      "conclusion": "The ensemble predicate is the paper’s two-ingredient domain with the weight endpoints adjoined for the optimization.",
+      "definitions": "The two entries have weights p and one minus p. Positive semidefiniteness and unit trace make each entry a qubit density matrix.",
+      "dependencies": "Section 2 introduces the two ingredients before Equation (2). The three target suprema use the same ensemble predicate.",
+      "hypotheses": "Lean separately requires nonnegative weights, their sum to be one, and the density condition for each of the two states.",
+      "nonvacuity": "For example, the same pure qubit state can occupy both slots with equal weights, so the unrestricted domain is inhabited.",
+      "quantifiers": "The loss domains range over every real weight and every ordered pair of complex two-by-two density matrices, with the original open interval recovered for the maxima.",
+      "scope_and_credit": "Song and Li’s displayed Bloch states identify this as two states of a single qubit, including mixed states in the optimization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The commutator of a state with itself vanishes. Repeated states and zero weights give zero quantumness.",
+      "clause": "ensemble-quantumness",
+      "conclusion": "Each squared commutator has real trace for such states, so the real-part operator preserves the value of the paper’s negatively weighted sum.",
+      "definitions": "The matrix commutator is the product in one order minus the product in reverse order. Its square is taken before the trace.",
+      "dependencies": "Section 2, Equation (1), defines the trace expression. Equation (2) is its two-state Bloch expression.",
+      "hypotheses": "The relevant matrices are Hermitian because they are positive semidefinite. A channel preserves that property by positivity.",
+      "nonvacuity": "Equal weights and pure states in orthogonal Bloch directions give positive quantumness and attain one quarter.",
+      "quantifiers": "Both index variables range independently over the two slots, so both off-diagonal ordered pairs occur with their respective weights.",
+      "scope_and_credit": "The journal paper attributes the commutator-based measure to Luo, Li and Fu in reference 24 and uses it for its own channel question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-dimensional ancillary factor in Lean has only the empty matrix, whose positivity imposes no further constraint.",
+      "clause": "completely-positive-trace-preserving-channel",
+      "conclusion": "At ancillary dimension one the map preserves positive semidefiniteness, so unit trace and unchanged weights give an output ensemble of the same kind.",
+      "definitions": "The coordinate sum sends each matrix basis product by the channel on the qubit factor and by the identity on the ancillary factor.",
+      "dependencies": "Section 3 introduces the linear completely positive trace-preserving map and its action on each state. The target expands the tensor action in matrix units.",
+      "hypotheses": "Complete positivity supplies preservation of positive semidefiniteness under amplification. Trace preservation is imposed jointly on the channel.",
+      "nonvacuity": "The identity qubit map satisfies both channel conditions. The strict-gap result uses a different channel with an explicit certificate.",
+      "quantifiers": "The target ranges over complex-linear self-maps and tests every ancillary dimension, every positive semidefinite amplified input, and trace preservation on every matrix.",
+      "scope_and_credit": "The witness ranges over all qubit channels of the stated kind. The amplitude-damping family illustrated by Song and Li supplies the context of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each endpoint contributes zero. Identical input states at any interior weight already give zero, so adjoining endpoints preserves the value.",
+      "clause": "all-input-loss",
+      "conclusion": "The resulting value is the unrestricted two-state dequantumness power, with the sign given by the original definition of dequantumness.",
+      "definitions": "The loss is input quantumness minus output quantumness. Output entries are obtained by applying the channel separately to the two input states.",
+      "dependencies": "Section 3’s general loss definition is in MathML node mm29, and its two-ingredient specialization is in mm70.",
+      "hypotheses": "The channel is held fixed throughout the optimization and the input weights are passed unchanged to both quantumness evaluations.",
+      "nonvacuity": "The loss set contains zero, and continuity on the compact closed ensemble domain makes the loss bounded and ensures attainment.",
+      "quantifiers": "For each fixed channel, Lean ranges over every ensemble admitted by the two-state predicate and takes the real supremum of its loss values.",
+      "scope_and_credit": "The optimization uses all allowable two-state inputs to the fixed channel, including both pure and mixed states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial optimum is positive, so an endpoint of zero quantumness can never enter the restricted domain.",
+      "clause": "maximal-input-loss",
+      "conclusion": "The condition selects the paper’s maximal-input restriction and leaves the two loss formulas equal as functions of the ensemble.",
+      "definitions": "The target first forms the supremum of the input quantumness values. It uses equality to that value to select the restricted domain.",
+      "dependencies": "Section 3 defines the general restriction in mm30 and its maximal two-state input in mm71 through mm74. The equality level set is closed.",
+      "hypotheses": "Each restricted input retains all ensemble requirements, plus maximal initial quantumness, and the loss uses the same channel as the unrestricted power.",
+      "nonvacuity": "Equal weights with two pure states in orthogonal Bloch directions attain one quarter, providing an interior element of the restricted domain.",
+      "quantifiers": "The initial optimum ranges over all two-state inputs. The loss supremum for each channel ranges over those inputs attaining this same global initial optimum.",
+      "scope_and_credit": "The exact initial optimum and the equal-weight orthogonal case come from Song and Li’s two-state calculation. The target specifies the optimum by its defining supremum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Channels with equal powers, such as the identity channel, are compatible with the existential claim.",
+      "clause": "strict-gap",
+      "conclusion": "The restricted maximum is at most the unrestricted maximum. Failure of universal equality is therefore equivalent to a strict greater-than witness.",
+      "definitions": "In both versions the two real values optimize the same loss and the second has an additional maximal-input condition.",
+      "dependencies": "The paragraph after Figure 2 in Section 3 states the conjectured failure and its strict direction in mm78 and mm79.",
+      "hypotheses": "Both loss domains are nonempty and have finite maxima, and the restricted domain is contained in the unrestricted domain.",
+      "nonvacuity": "The original question is meaningful with both nonempty loss sets. The fixed TrureTuring result certifies an explicit admissible witness.",
+      "quantifiers": "The paper seeks at least one channel for which the separation holds. Lean negates equality quantified over every eligible channel.",
+      "scope_and_credit": "Hongting Song and Nan Li posed the existence question. TrureTuring’s later negation of the universal equality confirms that conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If an unrestricted closed-domain maximizer uses an endpoint then its value is zero and identical states at an interior weight realize that same value.",
+      "clause": "endpoints-and-attainment",
+      "conclusion": "The closed-domain suprema are attained. The open weight interval has the same maxima because the positive initial maximum is interior and zero loss is already attained inside.",
+      "definitions": "Finite-dimensional density matrices form a compact domain. The weight interval in Lean is closed and the quantumness and loss functions are continuous.",
+      "dependencies": "Section 2 uses open weights and its Bloch expression is continuous. Section 3 identifies a maximal input of one quarter that attains the constraint.",
+      "hypotheses": "Both endpoint losses are zero. The restricted domain is the closed level set at the positive initial maximum, and all inputs are qubit density matrices.",
+      "nonvacuity": "An interior repeated-state ensemble supplies zero loss. An interior equal-weight ensemble with orthogonal unit Bloch vectors supplies the maximal-initial condition.",
+      "quantifiers": "The endpoint and compactness comparison works for each fixed channel, for the initial optimum, and for both loss optimizations.",
+      "scope_and_credit": "This justifies comparing the paper’s maxima with Lean’s real suprema for exactly two ingredients in dimension two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8266f2a42858c9b041ef738d92d833841532c1fad4ef89ab1f71da2fbfad9fb6",
+  "repository": "lean4human/L4H-20261211-002929-4B3A-SongLiTwoStateDequantumnessPowerStrictGap",
+  "reviewer_operation": "site-review-cctAdKQIFGgP8PAESshLuW8NnssVwRgyxVTdQBztA9s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal article by Hongting Song and Nan Li supplies the two-state qubit domain, the weighted commutator trace, the channel and its ensemble action, the unrestricted loss and maximal-input restriction, and the exact conjectured direction. The frozen manuscript and target account for each clause. The restriction is a nonempty subset of the unrestricted domain, so failure of universal equality captures the original strict inequality. Density-matrix compactness and continuity give maxima. The possible extra endpoint values are covered inside the original domain. The two Section 5 questions have their own explicit wording and are outside this target. The later fixed TrureTuring resolution confirms the Section 3 conjecture.",
+  "source_digest": "7aed52ba14d6d36c392c99831982b2b1793be089346db57c5dbcf4022a82e457",
+  "target_id": "proposition"
+}
