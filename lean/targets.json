@@ -32,11 +32,11 @@
         "locator": "Section 3, page 5, the paragraph after the amplitude-damping comparison in Figure 2. Section 2, page 2, Equations (1) and (2) give the quantumness measure and its two-state form. 第 5 页第 3 节，图 2 的振幅阻尼比较之后一段。第 2 页第 2 节式（1）和式（2）给出量子性度量及其两态形式。",
         "path": "README.md",
         "prior_credit": "Song and Li posed the strict separation after their amplitude-damping example and used the ensemble quantumness credited to Luo, Li and Fu in reference 24. TrureTuring at The Omega Institute subsequently gave an explicit channel witnessing the separation.",
-        "revision": "a7f70c2cf505db198388a61cd12fc3a7162374ab",
-        "sha256": "7aed52ba14d6d36c392c99831982b2b1793be089346db57c5dbcf4022a82e457"
+        "revision": "7a38b8fadf2b7053ac3a9b30db6438033f9b5d57",
+        "sha256": "cf93d4ac2c24b424a99a488cce29e49b1f6d178f2007414696d1255c8bc26420"
       },
       "state": "preparing",
-      "target_digest": "519412f6eb9d516a0bdd4378a97b12dfb091c0965fcdf66a8262c9269a5ca02a"
+      "target_digest": "986527cfce6227310ac0214733b89dbbc2f60f378efd72a9f692430ff02f5dc9"
     }
   }
 }
