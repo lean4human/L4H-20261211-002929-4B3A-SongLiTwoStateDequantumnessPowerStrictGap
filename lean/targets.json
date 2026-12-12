@@ -24,6 +24,30 @@
           "value": "该问题考察对固定的量子比特信道，要求输入达到最大量子性是否会使可达到的最大量子性损失严格减小。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero-weight endpoints add only zero quantumness and zero loss. An interior repeated-state input also gives zero loss, while the positive maximum of initial quantumness occurs at an interior weight.",
+        "correspondence": {
+          "conclusion": "The restricted domain is a subset of the unrestricted domain. Negating universal equality of the two ordered real optima gives a channel with the requested strict gap.",
+          "correspondence": "The entrywise amplification expands tensoring with the identity. Hermiticity justifies the real trace, and compactness with the endpoint check identifies the suprema with the source maxima.",
+          "definitions": "Equation One uses the negative weighted trace of squared commutators. The channel acts state by state with the weights fixed, and loss is initial quantumness less final quantumness.",
+          "hypotheses": "The state matrices are positive semidefinite of trace one. The channel is a completely positive trace-preserving complex-linear map on the qubit matrix algebra.",
+          "reviewer": "site-review-M0DJR2FdNrCC7Z8dzBGK-R4N4xXfVIeEgeJbY2yhnE4",
+          "scope": "The original conjecture concerns two states of a single qubit. The fixed TrureTuring result answers that conjecture. The two independent questions in Section Five address generation and time evolution.",
+          "source_statement": "Section Three after Figure Two asks for a qubit channel whose unrestricted two-state dequantumness power strictly exceeds its maximal-input restriction."
+        },
+        "dependencies": "The mathematical anchors are the ensemble definition in Section One, Equations One and Two in Section Two, and the channel, maximum and strict-gap paragraphs in Section Three. Reference twenty-four credits the measure.",
+        "domains": "The weight has one real parameter and the states run over both qubit density matrices. The outer comparison covers every completely positive trace-preserving qubit channel.",
+        "evidence": {
+          "audit_sha256": "c08033efe53dd16f7d0a3c0a88a5fc1372b67502149b0b2856443d9fe0fffbfc",
+          "owner_pull_request": 2,
+          "proposal_sha256": "98dd24ceee4ebe7ff43b339c4b3fc84ba0ab6679d1d154b5270d321e5698bf16"
+        },
+        "nonvacuity": "The identity is an eligible channel. Repeated states provide unrestricted inputs. An equiprobable pair of pure states with orthogonal unit Bloch vectors gives a maximal input.",
+        "preparer": "site-publication-7a38b8fadf2b7053ac3a9b30db6438033f9b5d57",
+        "reviewer": "site-review-M0DJR2FdNrCC7Z8dzBGK-R4N4xXfVIeEgeJbY2yhnE4",
+        "source_sha256": "cf93d4ac2c24b424a99a488cce29e49b1f6d178f2007414696d1255c8bc26420",
+        "target_digest": "986527cfce6227310ac0214733b89dbbc2f60f378efd72a9f692430ff02f5dc9"
+      },
       "source": {
         "authors": [
           "Hongting Song",
@@ -35,7 +59,7 @@
         "revision": "7a38b8fadf2b7053ac3a9b30db6438033f9b5d57",
         "sha256": "cf93d4ac2c24b424a99a488cce29e49b1f6d178f2007414696d1255c8bc26420"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "986527cfce6227310ac0214733b89dbbc2f60f378efd72a9f692430ff02f5dc9"
     }
   }
