@@ -10,7 +10,7 @@ def wishpool_target_prop : Prop :=
       ∀ i, Matrix.PosSemidef (states i) ∧ Matrix.trace (states i) = 1
   let quantumness := fun (p : ℝ) (ρ σ : QubitMatrix) =>
     let weights := ![p, 1 - p]
-    let states := ![ρ, σ]
+    let states := ![ρ, σ];
     -(∑ i : Fin 2, ∑ j : Fin 2,
       (weights i * weights j) *
         (Matrix.trace ((states i * states j - states j * states i) ^ 2)).re)
